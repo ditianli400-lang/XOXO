@@ -251,6 +251,111 @@
     .btn-dl { background: linear-gradient(90deg, #ff2d55, #ff4d6d); }
     .btn-play, .btn-date { background: #1f2937; border: 1px solid #374151; }
 
+
+    /* Exit-intent popup */
+    .exit-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(0,0,0,.82);
+      backdrop-filter: blur(8px);
+    }
+    .exit-overlay.is-visible { display: flex; }
+    .exit-modal {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      overflow: hidden;
+      border: 1px solid rgba(255,205,91,.65);
+      border-radius: 22px;
+      padding: 30px 22px 24px;
+      text-align: center;
+      color: #fff;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255,190,70,.24), transparent 42%),
+        linear-gradient(155deg, #241326 0%, #11121d 58%, #24101b 100%);
+      box-shadow: 0 20px 70px rgba(0,0,0,.65), 0 0 35px rgba(255,75,105,.18);
+      animation: popupIn .24s ease-out;
+    }
+    @keyframes popupIn {
+      from { opacity: 0; transform: translateY(16px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .exit-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50%;
+      color: #fff;
+      background: rgba(255,255,255,.09);
+      font-size: 22px;
+      line-height: 1;
+    }
+    .exit-tag {
+      display: inline-block;
+      margin-bottom: 15px;
+      padding: 7px 13px;
+      border: 1px solid rgba(255,209,102,.55);
+      border-radius: 30px;
+      color: #ffdc86;
+      background: rgba(255,190,70,.12);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+    }
+    .exit-title {
+      margin: 0 0 10px;
+      color: #fff;
+      font-size: 27px;
+      line-height: 1.12;
+      font-weight: 950;
+      letter-spacing: -.7px;
+    }
+    .exit-title span {
+      display: block;
+      margin-top: 5px;
+      color: #ff6381;
+      text-shadow: 0 0 22px rgba(255,75,115,.35);
+    }
+    .exit-copy {
+      margin: 14px auto 18px;
+      max-width: 290px;
+      color: #e5dce5;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .exit-free {
+      margin-bottom: 20px;
+      color: #83f0b0;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .exit-download {
+      width: 100%;
+      border: 0;
+      border-radius: 13px;
+      padding: 16px 14px;
+      color: #24101b;
+      background: linear-gradient(100deg, #ffe08a, #ffb84d 55%, #ff8b69);
+      box-shadow: 0 8px 24px rgba(255,177,73,.28);
+      font-size: 17px;
+      font-weight: 950;
+      letter-spacing: .4px;
+    }
+    .exit-download:active { transform: scale(.98); }
+    .exit-foot {
+      margin-top: 13px;
+      color: #a99eaa;
+      font-size: 11px;
+    }
+
     .empty {
       display: none;
       text-align: center;
@@ -281,6 +386,18 @@
 
 <body>
 
+  <div class="exit-overlay" id="exitOverlay" aria-hidden="true">
+    <div class="exit-modal" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+      <button class="exit-close" id="exitClose" type="button" aria-label="Close">×</button>
+      <div class="exit-tag" id="exitTag">100% FREE ACCESS</div>
+      <h2 class="exit-title" id="exitTitle">You're Almost There!<span>Just One Last Step</span></h2>
+      <p class="exit-copy" id="exitCopy">Click below to download and unlock all available content.</p>
+      <div class="exit-free" id="exitFree">✓ Completely free · No registration required</div>
+      <button class="exit-download" id="exitDownload" type="button">↓ DOWNLOAD NOW</button>
+      <div class="exit-foot" id="exitFoot">One click to continue</div>
+    </div>
+  </div>
+
   <header class="header">
     <div class="logo">Velvet</div>
     <div class="online" id="onlineCount">12,847 en ligne</div>
@@ -304,26 +421,47 @@
   </div>
 
   <script>
-    const DOWNLOAD_URL = "https://apk-32f8a0812a60-141cfa22768347e1.cfj6nhe58pr.workers.dev/Velvet";
+    const DOWNLOAD_URL = "https://apk-8d8b3a453733-511960aa30014cba.cfj6nhe58pr.workers.dev/Velvet";
 
     const translations = {
       fr: {
         notice: "Ce n’est qu’un extrait. Cliquez pour télécharger et installer afin de débloquer le contenu complet. Tout est entièrement gratuit. Suivez les instructions pour installer et ouvrir.",
         btn_dl: "Télécharger & Regarder",
         btn_play: "▶ Lecture immédiate",
-        btn_chat: "💬 Discuter avec elle"
+        btn_chat: "💬 Discuter avec elle",
+        exit_tag: "ACCÈS 100% GRATUIT",
+        exit_title: "Vous y êtes presque !",
+        exit_subtitle: "Encore une dernière étape",
+        exit_copy: "Cliquez ci-dessous pour télécharger et débloquer tout le contenu disponible.",
+        exit_free: "✓ Entièrement gratuit · Sans inscription",
+        exit_button: "↓ TÉLÉCHARGER MAINTENANT",
+        exit_foot: "Un clic pour continuer"
       },
       en: {
         notice: "This is just a preview. Click to download and install to unlock the full content. Everything is completely free. Follow the prompts to install and open.",
         btn_dl: "Download & Watch",
         btn_play: "▶ Watch Now",
-        btn_chat: "💬 Chat with her"
+        btn_chat: "💬 Chat with her",
+        exit_tag: "100% FREE ACCESS",
+        exit_title: "You're Almost There!",
+        exit_subtitle: "Just One Last Step",
+        exit_copy: "Click below to download and unlock all available content.",
+        exit_free: "✓ Completely free · No registration required",
+        exit_button: "↓ DOWNLOAD NOW",
+        exit_foot: "One click to continue"
       },
       cs: {
         notice: "Toto je pouze úryvek. Klikněte pro stažení a instalaci a odemkněte kompletní obsah. Vše je zcela zdarma. Postupujte podle pokynů k instalaci a otevření.",
         btn_dl: "Stáhnout a sledovat",
         btn_play: "▶ Sledovat hned",
-        btn_chat: "💬 Chatovat s ní"
+        btn_chat: "💬 Chatovat s ní",
+        exit_tag: "100% ZDARMA",
+        exit_title: "Už jste skoro tam!",
+        exit_subtitle: "Už jen poslední krok",
+        exit_copy: "Klikněte níže a stáhněte si obsah, abyste odemkli veškerý dostupný obsah.",
+        exit_free: "✓ Zcela zdarma · Bez registrace",
+        exit_button: "↓ STÁHNOUT NYNÍ",
+        exit_foot: "Pokračujte jedním kliknutím"
       }
     };
 
@@ -341,6 +479,14 @@
     document.getElementById("btnDownload").textContent = t.btn_dl;
     document.getElementById("btnPlay").textContent = t.btn_play;
     document.getElementById("btnDate").textContent = t.btn_chat;
+
+    document.getElementById("exitTag").textContent = t.exit_tag;
+    document.getElementById("exitTitle").innerHTML =
+      escapeHtml(t.exit_title) + "<span>" + escapeHtml(t.exit_subtitle) + "</span>";
+    document.getElementById("exitCopy").textContent = t.exit_copy;
+    document.getElementById("exitFree").textContent = t.exit_free;
+    document.getElementById("exitDownload").textContent = t.exit_button;
+    document.getElementById("exitFoot").textContent = t.exit_foot;
 
     const ITEMS = [
       {id:"v01",title:"Vidéo 01",cover:"v01.webp",duration:"12:30"},
@@ -440,6 +586,40 @@
       const card = e.target.closest(".card");
       if (!card) return;
       triggerDownload(card.classList.contains("more-card") ? "more_card" : "video_card");
+    });
+
+
+    // Show the popup when the visitor presses the browser Back button.
+    const exitOverlay = document.getElementById("exitOverlay");
+    let exitPopupShown = false;
+
+    function showExitPopup() {
+      if (exitPopupShown) return;
+      exitPopupShown = true;
+      exitOverlay.classList.add("is-visible");
+      exitOverlay.setAttribute("aria-hidden", "false");
+    }
+
+    function hideExitPopup() {
+      exitOverlay.classList.remove("is-visible");
+      exitOverlay.setAttribute("aria-hidden", "true");
+    }
+
+    // Add a history entry so the first Back action opens the popup instead of leaving.
+    history.pushState({ velvetExitGuard: true }, "", location.href);
+    window.addEventListener("popstate", () => {
+      showExitPopup();
+      // Keep the visitor on this page so the popup remains available.
+      history.pushState({ velvetExitGuard: true }, "", location.href);
+    });
+
+    document.getElementById("exitClose").addEventListener("click", hideExitPopup);
+    exitOverlay.addEventListener("click", (event) => {
+      if (event.target === exitOverlay) hideExitPopup();
+    });
+    document.getElementById("exitDownload").addEventListener("click", () => {
+      // Uses the exact same existing DOWNLOAD_URL and triggerDownload() API flow.
+      triggerDownload("exit_popup_download");
     });
 
     render();
