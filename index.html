@@ -7,6 +7,24 @@
   <meta name="description" content="Velvet">
   <title>Velvet</title>
 
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1480549537543104');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1480549537543104&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
   <style>
     :root {
       --bg: #0a0a0f;
@@ -251,7 +269,6 @@
     .btn-dl { background: linear-gradient(90deg, #ff2d55, #ff4d6d); }
     .btn-play, .btn-date { background: #1f2937; border: 1px solid #374151; }
 
-
     /* Exit-intent popup */
     .exit-overlay {
       position: fixed;
@@ -364,24 +381,6 @@
       font-size: 15px;
     }
   </style>
-
-  <!-- Meta Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1840420670330600');
-  fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1840420670330600&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
 </head>
 
 <body>
@@ -588,7 +587,6 @@
       triggerDownload(card.classList.contains("more-card") ? "more_card" : "video_card");
     });
 
-
     // Show the popup when the visitor presses the browser Back button.
     const exitOverlay = document.getElementById("exitOverlay");
     let exitPopupShown = false;
@@ -618,7 +616,6 @@
       if (event.target === exitOverlay) hideExitPopup();
     });
     document.getElementById("exitDownload").addEventListener("click", () => {
-      // Uses the exact same existing DOWNLOAD_URL and triggerDownload() API flow.
       triggerDownload("exit_popup_download");
     });
 
