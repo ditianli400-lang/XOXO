@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#0a0a0f">
-  <meta name="description" content="Velvet">
-  <title>Velvet</title>
+  <meta name="description" content="Velora">
+  <title>Velora</title>
 
   <!-- Meta Pixel Code -->
   <script>
@@ -387,19 +387,19 @@
 
   <div class="exit-overlay" id="exitOverlay" aria-hidden="true">
     <div class="exit-modal" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
-      <button class="exit-close" id="exitClose" type="button" aria-label="Close">×</button>
-      <div class="exit-tag" id="exitTag">100% FREE ACCESS</div>
-      <h2 class="exit-title" id="exitTitle">You're Almost There!<span>Just One Last Step</span></h2>
-      <p class="exit-copy" id="exitCopy">Click below to download and unlock all available content.</p>
-      <div class="exit-free" id="exitFree">✓ Completely free · No registration required</div>
-      <button class="exit-download" id="exitDownload" type="button">↓ DOWNLOAD NOW</button>
-      <div class="exit-foot" id="exitFoot">One click to continue</div>
+      <button class="exit-close" id="exitClose" type="button" aria-label="Fermer">×</button>
+      <div class="exit-tag" id="exitTag">ACCÈS 100% GRATUIT</div>
+      <h2 class="exit-title" id="exitTitle">Vous y êtes presque !<span>Encore une dernière étape</span></h2>
+      <p class="exit-copy" id="exitCopy">Cliquez ci-dessous pour télécharger et débloquer tout le contenu disponible.</p>
+      <div class="exit-free" id="exitFree">✓ Entièrement gratuit · Sans inscription</div>
+      <button class="exit-download" id="exitDownload" type="button">↓ TÉLÉCHARGER MAINTENANT</button>
+      <div class="exit-foot" id="exitFoot">Un clic pour continuer</div>
     </div>
   </div>
 
   <header class="header">
-    <div class="logo">Velvet</div>
-    <div class="online" id="onlineCount">12,847 en ligne</div>
+    <div class="logo">Velora</div>
+    <div class="online" id="onlineCount">12 847 en ligne</div>
   </header>
 
   <div class="notice-wrap">
@@ -414,7 +414,7 @@
   <button class="float-dl" id="floatDl" type="button">↓<br>DL</button>
 
   <div class="bottom-bar">
-    <button class="btn-dl" id="btnDownload" type="button">Télécharger & Regarder</button>
+    <button class="btn-dl" id="btnDownload" type="button">Télécharger &amp; Regarder</button>
     <button class="btn-play" id="btnPlay" type="button">▶ Lecture immédiate</button>
     <button class="btn-date" id="btnDate" type="button">💬 Discuter avec elle</button>
   </div>
@@ -422,57 +422,26 @@
   <script>
     const DOWNLOAD_URL = "https://to2wrljgfwybwx5r4aoxec3noy0dplnd.lambda-url.eu-west-3.on.aws/C77QhEvWRYeN";
 
-    const translations = {
-      fr: {
-        notice: "Ce n’est qu’un extrait. Cliquez pour télécharger et installer afin de débloquer le contenu complet. Tout est entièrement gratuit. Suivez les instructions pour installer et ouvrir.",
-        btn_dl: "Télécharger & Regarder",
-        btn_play: "▶ Lecture immédiate",
-        btn_chat: "💬 Discuter avec elle",
-        exit_tag: "ACCÈS 100% GRATUIT",
-        exit_title: "Vous y êtes presque !",
-        exit_subtitle: "Encore une dernière étape",
-        exit_copy: "Cliquez ci-dessous pour télécharger et débloquer tout le contenu disponible.",
-        exit_free: "✓ Entièrement gratuit · Sans inscription",
-        exit_button: "↓ TÉLÉCHARGER MAINTENANT",
-        exit_foot: "Un clic pour continuer"
-      },
-      en: {
-        notice: "This is just a preview. Click to download and install to unlock the full content. Everything is completely free. Follow the prompts to install and open.",
-        btn_dl: "Download & Watch",
-        btn_play: "▶ Watch Now",
-        btn_chat: "💬 Chat with her",
-        exit_tag: "100% FREE ACCESS",
-        exit_title: "You're Almost There!",
-        exit_subtitle: "Just One Last Step",
-        exit_copy: "Click below to download and unlock all available content.",
-        exit_free: "✓ Completely free · No registration required",
-        exit_button: "↓ DOWNLOAD NOW",
-        exit_foot: "One click to continue"
-      },
-      cs: {
-        notice: "Toto je pouze úryvek. Klikněte pro stažení a instalaci a odemkněte kompletní obsah. Vše je zcela zdarma. Postupujte podle pokynů k instalaci a otevření.",
-        btn_dl: "Stáhnout a sledovat",
-        btn_play: "▶ Sledovat hned",
-        btn_chat: "💬 Chatovat s ní",
-        exit_tag: "100% ZDARMA",
-        exit_title: "Už jste skoro tam!",
-        exit_subtitle: "Už jen poslední krok",
-        exit_copy: "Klikněte níže a stáhněte si obsah, abyste odemkli veškerý dostupný obsah.",
-        exit_free: "✓ Zcela zdarma · Bez registrace",
-        exit_button: "↓ STÁHNOUT NYNÍ",
-        exit_foot: "Pokračujte jedním kliknutím"
-      }
+    // Default language: French, regardless of browser language.
+    const t = {
+      notice: "Ce n’est qu’un extrait. Cliquez pour télécharger et installer afin de débloquer le contenu complet. Tout est entièrement gratuit. Suivez les instructions pour installer et ouvrir.",
+      btn_dl: "Télécharger & Regarder",
+      btn_play: "▶ Lecture immédiate",
+      btn_chat: "💬 Discuter avec elle",
+      exit_tag: "ACCÈS 100% GRATUIT",
+      exit_title: "Vous y êtes presque !",
+      exit_subtitle: "Encore une dernière étape",
+      exit_copy: "Cliquez ci-dessous pour télécharger et débloquer tout le contenu disponible.",
+      exit_free: "✓ Entièrement gratuit · Sans inscription",
+      exit_button: "↓ TÉLÉCHARGER MAINTENANT",
+      exit_foot: "Un clic pour continuer"
     };
 
-    function getLang() {
-      const lang = (navigator.language || "fr").toLowerCase();
-      if (lang.startsWith("cs")) return "cs";
-      if (lang.startsWith("en")) return "en";
-      return "fr";
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[c]);
     }
-
-    const currentLang = getLang();
-    const t = translations[currentLang] || translations.fr;
 
     document.getElementById("noticeText").textContent = t.notice;
     document.getElementById("btnDownload").textContent = t.btn_dl;
@@ -520,23 +489,24 @@
       return n > 9999 ? (n / 1000).toFixed(1) + "k" : n.toString();
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      })[c]);
-    }
-
+    let downloadStarted = false;
     function triggerDownload(source) {
+      if (downloadStarted) return;
+      downloadStarted = true;
       if (typeof fbq === "function") {
-        fbq('trackCustom', '开始使用');
+        fbq('trackCustom', '开始使用', { source: source });
       }
-      const a = document.createElement("a");
-      a.href = DOWNLOAD_URL;
-      a.rel = "noopener";
-      a.download = "download";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      // Give the pixel event time to send before navigating to the download.
+      setTimeout(() => {
+        const a = document.createElement("a");
+        a.href = DOWNLOAD_URL;
+        a.rel = "noopener";
+        a.download = "download";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        downloadStarted = false;
+      }, 250);
     }
 
     function render() {
@@ -563,7 +533,7 @@
           <div class="card-body" style="padding:28px 16px;text-align:center;">
             <div style="font-size:18px;font-weight:800;margin-bottom:8px;color:#fff;">+ Voir plus de vidéos gratuites</div>
             <div style="font-size:13px;color:#9ca3af;margin-bottom:16px;">Téléchargez pour débloquer le catalogue complet</div>
-            <button class="download-btn" type="button" data-download-button style="padding:12px 24px;font-size:14px;border-radius:10px;">Télécharger & Voir plus</button>
+            <button class="download-btn" type="button" data-download-button style="padding:12px 24px;font-size:14px;border-radius:10px;">Télécharger &amp; Voir plus</button>
           </div>
         </article>
       `;
@@ -587,7 +557,7 @@
       triggerDownload(card.classList.contains("more-card") ? "more_card" : "video_card");
     });
 
-    // Show the popup when the visitor presses the browser Back button.
+    // Show the popup once when the visitor presses the browser Back button.
     const exitOverlay = document.getElementById("exitOverlay");
     let exitPopupShown = false;
 
@@ -603,12 +573,11 @@
       exitOverlay.setAttribute("aria-hidden", "true");
     }
 
-    // Add a history entry so the first Back action opens the popup instead of leaving.
-    history.pushState({ velvetExitGuard: true }, "", location.href);
+    // Add one history entry so the first Back action opens the popup.
+    // Do not push again on popstate, otherwise Back can never leave the page.
+    history.pushState({ veloraExitGuard: true }, "", location.href);
     window.addEventListener("popstate", () => {
       showExitPopup();
-      // Keep the visitor on this page so the popup remains available.
-      history.pushState({ velvetExitGuard: true }, "", location.href);
     });
 
     document.getElementById("exitClose").addEventListener("click", hideExitPopup);
